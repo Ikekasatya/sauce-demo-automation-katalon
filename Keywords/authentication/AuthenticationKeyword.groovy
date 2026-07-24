@@ -51,7 +51,8 @@ class AuthenticationKeyword {
 	}
 	
 	private def waitAuthenticationCompleted() {		
-						
+		
+				
 		if (WebUI.waitForElementVisible(findTestObject('Procduct Catalog Page/Product Page Tittle'),5)) {
 					}
 		else 
