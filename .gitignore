@@ -1,0 +1,38 @@
+.gradle
+
+# Build artifacts
+/bin/
+/build/
+
+# IDE / project files
+/.classpath
+/.project
+/.settings/
+
+# Katalon cache
+/.cache/
+
+# Version control
+/.svn/
+
+# Generated or output directories
+/bin/
+/Reports/
+/Libs/
+/output
+!output/.gitkeep
+
+# Logs
+/Reports/
+/Temp/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+/.idea/
+/.vscode/
+
+# Local configuration
+console.properties
