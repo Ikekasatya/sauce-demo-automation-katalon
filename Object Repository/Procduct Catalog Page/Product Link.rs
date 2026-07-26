@@ -7,11 +7,10 @@
    <selectorCollection>
       <entry>
          <key>XPATH</key>
-         <value>//div[@data-test='inventory-item-name' and normalize-space(.)='${product}']</value>
+         <value>//div[@data-test='inventory-item-name' and normalize-space(.)=&quot;${product}&quot;]</value>
       </entry>
       <entry>
          <key>BASIC</key>
-         <value></value>
       </entry>
    </selectorCollection>
    <selectorMethod>XPATH</selectorMethod>

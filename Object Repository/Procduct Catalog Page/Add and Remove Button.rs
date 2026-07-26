@@ -7,11 +7,10 @@
    <selectorCollection>
       <entry>
          <key>XPATH</key>
-         <value>//button[@data-test='${product}' and normalize-space(.)='${action}']</value>
+         <value>//button[@data-test='${product}' or normalize-space(.)='${action}']</value>
       </entry>
       <entry>
          <key>BASIC</key>
-         <value></value>
       </entry>
    </selectorCollection>
    <selectorMethod>XPATH</selectorMethod>
