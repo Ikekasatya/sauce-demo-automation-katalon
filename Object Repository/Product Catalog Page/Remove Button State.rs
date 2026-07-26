@@ -1,16 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <WebElementEntity>
    <description></description>
-   <name>Add and Remove Button</name>
+   <name>Remove Button State</name>
    <tag></tag>
-   <elementGuidId>15abb28c-a75d-4143-817f-168eccfcd7cf</elementGuidId>
+   <elementGuidId>1f5d2e92-9099-4fee-a419-20f41798171e</elementGuidId>
    <selectorCollection>
       <entry>
          <key>XPATH</key>
-         <value>//button[@data-test='${product}' or normalize-space(.)='${action}']</value>
+         <value>//button[@class=&quot;btn btn_secondary btn_small btn_inventory&quot;]</value>
       </entry>
       <entry>
          <key>BASIC</key>
+         <value></value>
       </entry>
    </selectorCollection>
    <selectorMethod>XPATH</selectorMethod>

@@ -17,6 +17,7 @@ import com.kms.katalon.core.testng.keyword.TestNGBuiltinKeywords as TestNGKW
 import com.kms.katalon.core.testobject.TestObject
 import com.kms.katalon.core.webservice.keyword.WSBuiltInKeywords as WS
 import com.kms.katalon.core.webui.keyword.WebUiBuiltInKeywords as WebUI
+import com.kms.katalon.core.webui.keyword.internal.WebUIAbstractKeyword
 import com.kms.katalon.core.windows.keyword.WindowsBuiltinKeywords as Windows
 
 import internal.GlobalVariable
@@ -30,17 +31,20 @@ class productKeyword {
 		 jacket      : "Sauce Labs Fleece Jacket",
 		 onesie      : "Sauce Labs Onesie",
 		 tshirt_bolt : "Sauce Labs Bolt T-Shirt"
-	 ]
+	]
 	 
 	 private static final Map PRODUCT_ACTION_MAP = [
-		 backpack    : "add-to-cart-sauce-labs-backpack",
-		 bike        : "add-to-cart-sauce-labs-bike-light",
-		 tshirt_red  : "Test.allTheThings() T-Shirt (Red)",
-		 jacket      : "add-to-cart-sauce-labs-fleece-jacket",
-		 onesie      : "add-to-cart-sauce-labs-onesie",
-		 tshirt_bolt : "add-to-cart-sauce-labs-bolt-t-shirt",
-		 add_any : "add-to-cart",
-		 remove_any : "remove"
+		 backpack    : "sauce-labs-backpack",
+		 bike        : "sauce-labs-bike-light",
+		 tshirt_red  : "test.allthethings()-t-shirt-(red)",
+		 jacket      : "sauce-labs-fleece-jacket",
+		 onesie      : "sauce-labs-onesie",
+		 tshirt_bolt : "sauce-labs-bolt-t-shirt",
+	 ]
+	 
+	 private static final Map ACTION_MAP = [
+		 Add : "add-to-cart",
+		 Remove : "remove",
 	 ]
 	 
 	 
@@ -52,23 +56,29 @@ class productKeyword {
 	 @Keyword
 	 def viewProductDetail(String product){
 		 clickProductLink(product)
-		 waitProductDetailDisplayed(product)
+		 waitProductDetailDisplayed()
 	 }
 
 	 @Keyword
 	 addProduct(String product){
-		 clickAddOrRemoveProduct(product, "Add to cart")
+		 clickAddOrRemoveProduct(product, "Add")
+		 waitAddRemoveButtonUpdated("Add")
 	 }
 	 @Keyword
 	 removeProduct(product){
 		 clickAddOrRemoveProduct(product, "Remove")
+		 waitAddRemoveButtonUpdated("Remove")
 	 } 
 	 @Keyword
 	 sortProduct(sortType){
+		 selectSortType(sortType)
+		 waitSortSelectionApplied(sortType)
 		 
 	 }
 	 @Keyword
 	 backToProducts() {
+		 clickBackToProductLink()
+		 waitProductListDisplayed()
 		 
 	 }
 	 
@@ -77,7 +87,7 @@ class productKeyword {
 	  * before interacting with any product items.
 	  */
 	 private def waitProductListDisplayed() {
-	 	WebUI.waitForElementVisible(findTestObject('Procduct Catalog Page/Product List'), 10)
+	 	WebUI.waitForElementVisible(findTestObject('Product Catalog Page/Product List'), 10)
 	 }
 	 /**
 	  * Clicks the specified product link to navigate to the product detail page.
@@ -89,19 +99,17 @@ class productKeyword {
 		WebUI.click(findTestObject(
 			'Product Catalog Page/Product Link',
 				['product': PRODUCT_MAP[product]]
-    	))
+    	 )
+		)
 	 }
 	 
 	 /**
 	  * Waits until the product detail section is displayed to ensure the product
 	  * detail page has loaded successfully.
 	  */
-	 private def waitProductDetailDisplayed(String product) {
+	 private def waitProductDetailDisplayed() {
 		 
-		 WebUI.waitForElementVisible(findTestObject(
-			 'Product Catalog Page/Product Link',
-				['product': PRODUCT_MAP[product]]), 5
-			)
+		 WebUI.waitForElementVisible(findTestObject('Product Catalog Page/Product detail'), 5)
 	 }
 	 
 	 /**
@@ -112,31 +120,45 @@ class productKeyword {
 	  * @param action - The action to perform (e.g. 'add' or 'remove').
 	  */
 	 private def clickAddOrRemoveProduct(product, action) {
+		 TestObject actionButtonList = findTestObject('Product Catalog Page/Add and Remove Button',['product': PRODUCT_ACTION_MAP[product], 'action' : ACTION_MAP[action] ])
+		 TestObject actionButtonDetail = findTestObject('Product Catalog Page/Add Remove Button Detail Page',['action' : action])
 		 
+		 if (WebUI.verifyElementVisible(actionButtonList)) {
+			 WebUI.click(actionButtonList)
+		 }
+		 else 
+			 WebUI.click(actionButtonDetail)
 		 
-		 
-		 WebUI.click(findTestObject(
-			 'Procduct Catalog Page/Add and Remove Button',
-			 	['product': PRODUCT_ACTION_MAP[product],
-				 'action' : action
-			    ]
-				)
-			)
-	 }
-	 
+	}
 	 /**
 	  * Waits until the Add/Remove button state is updated after the action is
 	  * performed, ensuring the UI reflects the latest state.
 	  */
-	 private def waitAddRemoveButtonUpdated() {
+	 private def waitAddRemoveButtonUpdated(action) {
+		
+		 if (action == "Add") {
+			 WebUI.waitForElementVisible(findTestObject('Product Catalog Page/Remove Button State'), 5)
+		 }
+		 else 
+			 WebUI.waitForElementVisible(findTestObject('Product Catalog Page/Add Button State'), 5)
+		 
+		 
 	 }
 	 	
+
 	 /**
 	  * Selects the specified product sorting option.
 	  *
 	  * @param sortType - The sorting option to apply.
 	  */
 	 private def selectSortType(sortType) {
+		 WebUI.click(findTestObject('Product Catalog Page/Sorting Container'))
+		 WebUI.click(findTestObject('Product Catalog Page/Sorting Option',
+			 [
+				 'sortType' : sortType
+			 ]
+			 )
+		)
 		 
 	 }
 	 
@@ -144,14 +166,15 @@ class productKeyword {
 	  * Waits until the selected sorting option is applied and the product list
 	  * is updated accordingly.
 	  */
-	 private def waitSortSelectionApplied() {
-		 
+	 private def waitSortSelectionApplied(sortType) {
+		 WebUI.waitForElementVisible(findTestObject('Product Catalog Page/Active Sorting Option',['sortType' : sortType]), 1)
 	 }
 	 
 	 /**
 	  * Clicks the Back to Products link to return to the product list page.
 	  */
 	 private def clickBackToProductLink() {
-		 
+		 WebUI.click(findTestObject('Product Catalog Page/Back To Product Link'))
 	 }
+	 
 }

@@ -29,7 +29,7 @@ WebUI.closeBrowser()
 
 void verifyLogin(String expected, String status) {
     if (status == 'success') {
-        WebUI.verifyElementText(findTestObject('Procduct Catalog Page/Product Page Tittle'), expected)
+        WebUI.verifyElementText(findTestObject('Product Catalog Page/Product Page Tittle'), expected)
     } else {
         WebUI.verifyElementText(findTestObject('Login Page/error login alert'), expected)
     }

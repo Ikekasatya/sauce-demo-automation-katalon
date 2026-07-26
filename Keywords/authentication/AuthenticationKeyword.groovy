@@ -53,15 +53,15 @@ class AuthenticationKeyword {
 	private def waitAuthenticationCompleted() {		
 		
 				
-		if (WebUI.waitForElementVisible(findTestObject('Procduct Catalog Page/Product Page Tittle'),5)) {
+		if (WebUI.waitForElementVisible(findTestObject('Product Catalog Page/Product Page Tittle'),5)) {
 					}
 		else 
 			WebUI.waitForElementVisible(findTestObject('Login Page/error login alert'),5)			
 	} 
 	
 	private def clickLogoutButton() {
-		WebUI.click(findTestObject('Procduct Catalog Page/Menu Button'))
-		WebUI.click(findTestObject('Procduct Catalog Page/logout link'))
+		WebUI.click(findTestObject('Product Catalog Page/Menu Button'))
+		WebUI.click(findTestObject('Product Catalog Page/logout link'))
 		WebUI.waitForElementVisible(findTestObject('Login Page/App Tittle'), 20)
 	}
 	
