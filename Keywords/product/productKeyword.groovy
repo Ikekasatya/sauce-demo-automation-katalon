@@ -47,6 +47,9 @@ class productKeyword {
 		 Remove : "remove",
 	 ]
 	 
+	 private static final String ADD = "Add"
+	 private static final String REMOVE = "Remove"
+	 
 	 
 	 @Keyword
 	 def viewProductList() {
@@ -60,23 +63,23 @@ class productKeyword {
 	 }
 
 	 @Keyword
-	 addProduct(String product){
-		 clickAddOrRemoveProduct(product, "Add")
-		 waitAddRemoveButtonUpdated("Add")
+	 def addProduct(String product){
+		 clickAddOrRemoveProduct(product, ADD)
+		 waitAddRemoveButtonUpdated(product,ADD)
 	 }
 	 @Keyword
-	 removeProduct(product){
-		 clickAddOrRemoveProduct(product, "Remove")
-		 waitAddRemoveButtonUpdated("Remove")
+	 def removeProduct(String product){
+		 clickAddOrRemoveProduct(product, REMOVE)
+		 waitAddRemoveButtonUpdated(product,REMOVE)
 	 } 
 	 @Keyword
-	 sortProduct(sortType){
+	 def sortProduct(String sortType){
 		 selectSortType(sortType)
 		 waitSortSelectionApplied(sortType)
 		 
 	 }
 	 @Keyword
-	 backToProducts() {
+	 def backToProducts() {
 		 clickBackToProductLink()
 		 waitProductListDisplayed()
 		 
@@ -86,16 +89,16 @@ class productKeyword {
 	  * Waits until the product list is displayed to ensure the page is fully loaded
 	  * before interacting with any product items.
 	  */
-	 private def waitProductListDisplayed() {
+	 private void waitProductListDisplayed() {
 	 	WebUI.waitForElementVisible(findTestObject('Product Catalog Page/Product List'), 10)
 	 }
+	 
 	 /**
 	  * Clicks the specified product link to navigate to the product detail page.
 	  *
 	  * @param product - The name or identifier of the product to open.
-	  */
-	private def clickProductLink(String product) {
-				
+	  */	 
+	private void clickProductLink(String product) {
 		WebUI.click(findTestObject(
 			'Product Catalog Page/Product Link',
 				['product': PRODUCT_MAP[product]]
@@ -107,9 +110,22 @@ class productKeyword {
 	  * Waits until the product detail section is displayed to ensure the product
 	  * detail page has loaded successfully.
 	  */
-	 private def waitProductDetailDisplayed() {
+	 private void waitProductDetailDisplayed() {
 		 
 		 WebUI.waitForElementVisible(findTestObject('Product Catalog Page/Product detail'), 5)
+	 }
+	 
+	 
+	 private TestObject resolveProductActionButton(String product, String action) {
+		 if (WebUI.waitForElementPresent(findTestObject('Product Catalog Page/Product List'),1)) {
+			  return findTestObject('Product Catalog Page/Add and Remove Button',
+				  ['product': PRODUCT_ACTION_MAP[product], 'action' : ACTION_MAP[action] ]
+				  )
+		 }
+		 else
+			  return findTestObject('Product Catalog Page/Add Remove Button Detail Page',
+				  ['action' : action]
+				  ) 
 	 }
 	 
 	 /**
@@ -118,32 +134,26 @@ class productKeyword {
 	  *
 	  * @param product - The name or identifier of the product.
 	  * @param action - The action to perform (e.g. 'add' or 'remove').
-	  */
-	 private def clickAddOrRemoveProduct(product, action) {
-		 TestObject actionButtonList = findTestObject('Product Catalog Page/Add and Remove Button',['product': PRODUCT_ACTION_MAP[product], 'action' : ACTION_MAP[action] ])
-		 TestObject actionButtonDetail = findTestObject('Product Catalog Page/Add Remove Button Detail Page',['action' : action])
-		 
-		 if (WebUI.verifyElementVisible(actionButtonList)) {
-			 WebUI.click(actionButtonList)
-		 }
-		 else 
-			 WebUI.click(actionButtonDetail)
-		 
+	  */	 
+	 private void clickAddOrRemoveProduct(String product, String action) {
+	 
+		 WebUI.click(resolveProductActionButton(product, action))    	 
 	}
+	
+	
+	
 	 /**
 	  * Waits until the Add/Remove button state is updated after the action is
 	  * performed, ensuring the UI reflects the latest state.
 	  */
-	 private def waitAddRemoveButtonUpdated(action) {
-		
-		 if (action == "Add") {
-			 WebUI.waitForElementVisible(findTestObject('Product Catalog Page/Remove Button State'), 5)
+	 private def waitAddRemoveButtonUpdated(product, action) {
+		 
+		 if (action == ADD) {
+			 WebUI.waitForElementVisible(resolveProductActionButton(product, REMOVE), 2)
 		 }
 		 else 
-			 WebUI.waitForElementVisible(findTestObject('Product Catalog Page/Add Button State'), 5)
-		 
-		 
-	 }
+			 WebUI.waitForElementVisible(resolveProductActionButton(product, ADD), 2)
+	  }
 	 	
 
 	 /**
@@ -154,9 +164,7 @@ class productKeyword {
 	 private def selectSortType(sortType) {
 		 WebUI.click(findTestObject('Product Catalog Page/Sorting Container'))
 		 WebUI.click(findTestObject('Product Catalog Page/Sorting Option',
-			 [
-				 'sortType' : sortType
-			 ]
+			 ['sortType' : sortType]
 			 )
 		)
 		 
@@ -167,7 +175,9 @@ class productKeyword {
 	  * is updated accordingly.
 	  */
 	 private def waitSortSelectionApplied(sortType) {
-		 WebUI.waitForElementVisible(findTestObject('Product Catalog Page/Active Sorting Option',['sortType' : sortType]), 1)
+		 WebUI.waitForElementVisible(findTestObject('Product Catalog Page/Active Sorting Option',
+			 ['sortType' : sortType]), 1
+		 )
 	 }
 	 
 	 /**

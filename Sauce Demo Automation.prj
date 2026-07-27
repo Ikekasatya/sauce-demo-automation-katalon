@@ -9,9 +9,9 @@
    <freeLicense>true</freeLicense>
    <migratedVersion>5.9.0</migratedVersion>
    <modifiedEdition>ENTERPRISE</modifiedEdition>
-   <modifiedVersion>11.3.0</modifiedVersion>
+   <modifiedVersion>11.2.1</modifiedVersion>
    <pageLoadTimeout>0</pageLoadTimeout>
-   <projectFileLocation>D:\katalon project\sauce-demo-automation-katalon\Sauce Demo Automation.prj</projectFileLocation>
+   <projectFileLocation>C:\Users\ikrar\Katalon Studio\Sauce Demo Automation\Sauce Demo Automation.prj</projectFileLocation>
    <sourceContent>
       <sourceFolderList>
          <sourceFolderConfiguration>
