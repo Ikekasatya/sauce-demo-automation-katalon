@@ -24,7 +24,7 @@ import internal.GlobalVariable
 
 class productKeyword {
 	 
-	 private static final Map PRODUCT_MAP = [
+	 public static final Map PRODUCT_MAP = [
 		 backpack    : "Sauce Labs Backpack",
 		 bike        : "Sauce Labs Bike Light",
 		 tshirt_red  : "Test.allTheThings() T-Shirt (Red)",
@@ -112,7 +112,7 @@ class productKeyword {
 	  */
 	 private void waitProductDetailDisplayed() {
 		 
-		 WebUI.waitForElementVisible(findTestObject('Product Catalog Page/Product detail'), 5)
+		 WebUI.waitForElementVisible(findTestObject('Product Catalog Page/Product detail container'), 5)
 	 }
 	 
 	 

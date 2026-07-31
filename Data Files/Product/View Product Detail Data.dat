@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DataFileEntity>
+   <description></description>
+   <name>View Product Detail Data</name>
+   <tag></tag>
+   <connectionProperties/>
+   <containsHeaders>true</containsHeaders>
+   <csvSeperator></csvSeperator>
+   <dataFileGUID>9c0e5d73-c721-4cb6-97ef-2995234e6df1</dataFileGUID>
+   <dataSourceUrl></dataSourceUrl>
+   <driver>InternalData</driver>
+   <data>standard_user secret_sauce backpack %7B%22product%22%3A%22Sauce+Labs+Backpack%22%2C%22price%22%3A%22%2429.99%22%2C%22description%22%3A%22carry.allTheThings%28%29+with+the+sleek%2C+streamlined+Sly+Pack+that+melds+uncompromising+style+with+unequaled+laptop+and+tablet+protection.%22%7D</data>
+   <data>standard_user secret_sauce bike %7B%22product%22%3A%22Sauce+Labs+Bike+Light%22%2C%22price%22%3A%22%249.99%22%2C%22description%22%3A%22A+red+light+isn%27t+the+desired+state+in+testing+but+it+sure+helps+when+riding+your+bike+at+night.+Water-resistant+with+3+lighting+modes%2C+1+AAA+battery+included.%22%7D</data>
+   <data>standard_user secret_sauce tshirt_red %7B%22product%22%3A%22Test.allTheThings%28%29+T-Shirt+%28Red%29%22%2C%22price%22%3A%22%2415.99%22%2C%22description%22%3A%22This+classic+Sauce+Labs+t-shirt+is+perfect+to+wear+when+cozying+up+to+your+keyboard+to+automate+a+few+tests.+Super-soft+and+comfy+ringspun+combed+cotton.%22%7D</data>
+   <data>standard_user secret_sauce jacket %7B%22product%22%3A%22Sauce+Labs+Fleece+Jacket%22%2C%22price%22%3A%22%2449.99%22%2C%22description%22%3A%22It%27s+not+every+day+that+you+come+across+a+midweight+quarter-zip+fleece+jacket+capable+of+handling+everything+from+a+relaxing+day+outdoors+to+a+busy+day+at+the+office.%22%7D</data>
+   <data>standard_user secret_sauce onesie %7B%22product%22%3A%22Sauce+Labs+Onesie%22%2C%22price%22%3A%22%247.99%22%2C%22description%22%3A%22Rib+snap+infant+onesie+for+the+junior+automation+engineer+in+development.+Reinforced+3-snap+bottom+closure%2C+two-needle+hemmed+sleeved+and+bottom+won%27t+unravel.%22%7D</data>
+   <data>standard_user secret_sauce tshirt_bolt %7B%22product%22%3A%22Sauce+Labs+Bolt+T-Shirt%22%2C%22price%22%3A%22%2415.99%22%2C%22description%22%3A%22Get+your+testing+superhero+on+with+the+Sauce+Labs+bolt+T-shirt.+From+American+Apparel%2C+100%25+ringspun+combed+cotton%2C+heather+gray+with+red+bolt.%22%7D</data>
+   <internalDataColumns>
+      <columnIndex>0</columnIndex>
+      <name>username</name>
+      <size>6</size>
+   </internalDataColumns>
+   <internalDataColumns>
+      <columnIndex>1</columnIndex>
+      <name>password</name>
+      <size>6</size>
+   </internalDataColumns>
+   <internalDataColumns>
+      <columnIndex>2</columnIndex>
+      <name>product</name>
+      <size>6</size>
+   </internalDataColumns>
+   <internalDataColumns>
+      <columnIndex>3</columnIndex>
+      <name>productDetail</name>
+      <size>6</size>
+   </internalDataColumns>
+   <isInternalPath>false</isInternalPath>
+   <query></query>
+   <secureUserAccount>false</secureUserAccount>
+   <sheetName></sheetName>
+   <usingGlobalDBSetting>false</usingGlobalDBSetting>
+</DataFileEntity>
